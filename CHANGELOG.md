@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - consistent "subtask" terminology in CLI output, help and subtask descriptions
 
 ### Dependencies updated
- - pylint bump from 4.1.3 to 4.1.4 [\#104](https://github.com/ZBOSK-II/emtorch/pull/104) ([dependabot](https://github.com/dependabot))
+ - pylint bump from 4.1.3 to 4.1.5 [\#104](https://github.com/ZBOSK-II/emtorch/pull/104) [\#105](https://github.com/ZBOSK-II/emtorch/pull/105) ([dependabot](https://github.com/dependabot))
  - pytest bump from 9.1.1 to 9.2.0 [\#103](https://github.com/ZBOSK-II/emtorch/pull/103) ([dependabot](https://github.com/dependabot))
  - flake8 from 7.4.1 to 7.5.0 [\#101](https://github.com/ZBOSK-II/emtorch/pull/101) ([dependabot](https://github.com/dependabot))
  - mypy from 2.4.0 to 2.4.1 [\#102](https://github.com/ZBOSK-II/emtorch/pull/102) ([dependabot](https://github.com/dependabot))
