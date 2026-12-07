@@ -58,6 +58,7 @@ class Subprocess(ProcessSubTask):
             try:
                 os.killpg(proc.pid, SIGKILL)
             except ProcessLookupError:
+                # process group already gone (exited on its own) - nothing to kill
                 pass
 
         assert proc.stdout and proc.stderr
