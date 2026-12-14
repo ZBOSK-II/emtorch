@@ -64,6 +64,13 @@ jobs:
       - name: Run pytest
         run: poetry run pytest
 
+      - name: Upload coverage artifact
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report-python
+          path: coverage.xml
+
       - name: Build distribution
         run: poetry build
 
@@ -72,6 +79,28 @@ jobs:
         with:
           name: python-package-distributions-${{ matrix.python-version }}
           path: dist/
+
+  upload-coverage-python:
+    name: Upload coverage report
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      code-quality: write
+
+    steps:
+      - name: Download coverage artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-report-python
+
+      - name: Upload coverage report
+        uses: actions/upload-code-coverage@v1
+        with:
+          file: coverage.xml
+          language: Python
+          label: code-coverage-agent
 
   publish-to-pypi:
     name: Publish package to PyPI
