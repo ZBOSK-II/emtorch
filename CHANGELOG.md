@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - flake8 from 7.4.1 to 7.5.0 [\#101](https://github.com/ZBOSK-II/emtorch/pull/101) ([dependabot](https://github.com/dependabot))
  - mypy from 2.4.0 to 2.4.1 [\#102](https://github.com/ZBOSK-II/emtorch/pull/102) ([dependabot](https://github.com/dependabot))
  - black bump from 26.10.1 to 26.12.0 [\#106](https://github.com/ZBOSK-II/emtorch/pull/106) ([dependabot](https://github.com/dependabot))
+ - pytest-cov added and coverage integrated into CI [\#108](https://github.com/ZBOSK-II/emtorch/pull/108) (code-coverage-agent) 
 
 
 
