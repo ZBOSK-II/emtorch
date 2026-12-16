@@ -8,6 +8,7 @@ Module containing utilities for generating configuration documentation.
 """
 
 import re
+import signal
 import string
 from dataclasses import dataclass
 from types import NoneType
@@ -26,7 +27,6 @@ import fieldz
 
 from . import Doc
 from .net import NetworkAddress
-from .signal import Signal
 from .ssh import ConnectionConfig
 
 
@@ -82,6 +82,9 @@ def __name_of_type(t: type[Any] | str | Any) -> str:
     origin = get_origin(t)
     args = get_args(t)
 
+    if origin is Annotated:
+        return __name_of_type(args[0])
+
     if origin is list:
         if args:
             return f"list of {__name_of_type(args[0])}"
@@ -91,6 +94,9 @@ def __name_of_type(t: type[Any] | str | Any) -> str:
         non_none = [a for a in args if a is not NoneType]
         if len(non_none) == 1:
             return __name_of_type(non_none[0])
+        raise TypeError(
+            f"Unions of multiple types are not supported in configuration: {t}"
+        )
 
     match t:
         case str():
@@ -114,7 +120,7 @@ def __name_of_type(t: type[Any] | str | Any) -> str:
         case _ if isinstance(t, type) and issubclass(t, string.Template):
             return "$-string"
 
-        case _ if t is Signal:
+        case _ if t is signal.Signals:
             return "string"
 
         case _ if origin is re.Pattern:
