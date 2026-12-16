@@ -65,7 +65,7 @@ class PingIsAlive(BasicSubTask):
     class Config:
         host: Annotated[str, Doc("host to be checked")]
         timeout: Annotated[float, Doc("timeout to wait for any response")]
-        interval: Annotated[int, Doc("interval between pings")]
+        interval: Annotated[float, Doc("interval between pings, in seconds")]
 
     def __init__(self, config: Config):
         self._config = config
@@ -110,7 +110,7 @@ class PingIsStable(Exec):
     class Config:
         host: Annotated[str, Doc("host to be checked")]
         count: Annotated[int, Doc("number of pings to be sent")]
-        interval: Annotated[int, Doc("interval between pings")]
+        interval: Annotated[float, Doc("interval between pings, in seconds")]
 
     def __init__(self, config: Config):
         timeout = (config.count + 1) * config.interval

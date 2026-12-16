@@ -1,0 +1,15 @@
+[setups.alive]
+type = "ping-alive"
+host = "127.0.0.1"
+timeout = 5
+interval = 0.2
+
+[actions.action]
+type = "shell"
+cmd = "true"
+
+[checks.stable]
+type = "ping-stable"
+host = "127.0.0.1"
+count = 2
+interval = 0.2

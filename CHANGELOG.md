@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - `shell` and `exec` programs run in their own process group, so a program killed as not ready
    is killed together with its children; such programs no longer receive terminal's Ctrl-C
  - consistent "subtask" terminology in CLI output, help and subtask descriptions
+ - `interval` of `ping-alive` and `ping-stable` accepts fractions of a second
 
 ### Dependencies updated
  - pylint bump from 4.1.3 to 4.2.0 [\#104](https://github.com/ZBOSK-II/emtorch/pull/104) [\#105](https://github.com/ZBOSK-II/emtorch/pull/105) [\#107](https://github.com/ZBOSK-II/emtorch/pull/107) ([dependabot](https://github.com/dependabot))
