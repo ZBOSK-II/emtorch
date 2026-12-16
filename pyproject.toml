@@ -115,6 +115,7 @@ addopts = "--cov=emtorch --cov-report=xml --cov-report=term-missing"
 [tool.coverage.run]
 branch = true
 source = ["emtorch"]
+patch = ["subprocess"]
 
 [tool.coverage.xml]
 output = "coverage.xml"

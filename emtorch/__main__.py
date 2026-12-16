@@ -16,5 +16,5 @@ def main() -> int:
     return cli.execute()
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # pragma: no cover
     sys.exit(main())

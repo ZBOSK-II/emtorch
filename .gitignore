@@ -10,5 +10,6 @@ __pycache__
 *.t.err
 /dist
 /.coverage
+/.coverage.*
 /coverage.xml
 /htmlcov
