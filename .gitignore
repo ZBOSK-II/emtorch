@@ -9,5 +9,6 @@ __pycache__
 *.pyc
 *.t.err
 /dist
-.coverage
-coverage.xml
+/.coverage
+/coverage.xml
+/htmlcov

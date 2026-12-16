@@ -337,6 +337,23 @@ $ emtorch values emtorch-20260706-114255.json --format=text --include .\*abc
 +------------+-----------+-------------+
 ```
 
+Development
+------------------------------------------------------------
+Install development dependencies with `poetry install --with dev`.
+Tests are run with `poetry run pytest`, which also measures coverage
+and prints a per-file report with missing lines.
+
+To inspect coverage in more detail:
+
+``` shell
+poetry run pytest --cov-report=html      # also writes htmlcov/index.html
+poetry run coverage html                 # rebuild HTML from the last run, no re-run
+poetry run coverage report -m --skip-covered  # terminal: only files with gaps
+poetry run pytest --no-cov               # skip coverage for quick runs
+```
+
+The HTML report highlights uncovered lines and partially taken branches.
+
 Project Information
 ------------------------------------------------------------
 - **License:** MIT License

@@ -119,6 +119,9 @@ source = ["emtorch"]
 [tool.coverage.xml]
 output = "coverage.xml"
 
+[tool.coverage.html]
+directory = "htmlcov"
+
 [tool.pylint.main]
 ignore = [
   "__pycache__",
@@ -150,7 +153,7 @@ enable = [
 allow-reexport-from-package = true
 
 [tool.codespell]
-skip = "poetry.lock,*.pyc"
+skip = "poetry.lock,*.pyc,htmlcov"
 check-filenames = true
 count = true
 quiet = 0
