@@ -8,14 +8,15 @@ Module representing SFTP operation as subtasks.
 
 import asyncio
 from abc import abstractmethod
-from typing import Annotated
-
-import asyncssh
+from typing import TYPE_CHECKING, Annotated
 
 from ..config import Doc, configclass
 from ..config.ssh import ConnectionConfig
 from ..context.template import Template
 from . import BasicSubTask, SubTaskContext
+
+if TYPE_CHECKING:
+    import asyncssh
 
 
 class SftpTask(BasicSubTask):
@@ -49,6 +50,9 @@ class SftpTask(BasicSubTask):
         pass
 
     async def execute(self, context: SubTaskContext) -> BasicSubTask.Result:
+        # deferred, as importing asyncssh is slow and not needed for configuration only
+        import asyncssh  # pylint: disable=import-outside-toplevel
+
         local_path = self._config.local_path.evaluate(context.parent)
         remote_path = self._config.remote_path.evaluate(context.parent)
         transfer_info = f"{local_path} {self.dir_infix} {remote_path}"

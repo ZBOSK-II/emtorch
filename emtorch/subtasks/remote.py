@@ -8,9 +8,7 @@ Module representing remote (SSH) task as subtasks.
 
 import asyncio
 import re
-from typing import Annotated
-
-import asyncssh
+from typing import TYPE_CHECKING, Annotated
 
 from ..config import Doc, configclass
 from ..config.signal import Signal
@@ -25,6 +23,9 @@ from .process import (
     ProcessResult,
     ProcessSubTask,
 )
+
+if TYPE_CHECKING:
+    import asyncssh
 
 
 class Remote(ProcessSubTask):
@@ -66,6 +67,9 @@ class Remote(ProcessSubTask):
         asyncio.create_task(signal_process())
 
     async def execute(self, context: SubTaskContext) -> ProcessResult:
+        # deferred, as importing asyncssh is slow and not needed for configuration only
+        import asyncssh  # pylint: disable=import-outside-toplevel
+
         cmd = "echo $$; exec " + self._config.cmd.evaluate(context.parent)
 
         context.logger.info(f"Executing remotely: {cmd}")

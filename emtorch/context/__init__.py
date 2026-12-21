@@ -10,7 +10,6 @@ import asyncio
 from typing import TYPE_CHECKING, Any, Self, cast
 
 from ..case import Case
-from ..config.loader import ConfigLoader
 from ..results import ResultsCollector, ValuePoint
 from ..results.collector import Collector
 
@@ -19,6 +18,7 @@ if TYPE_CHECKING:
 
     from ..arguments import Arguments
     from ..case import CaseInstance
+    from ..config.loader import ConfigLoader
 
 
 class DataRegistry:
@@ -61,6 +61,11 @@ class Context:
     def __init__(self, config_raw: dict[str, Any], args: Arguments):
         self._data = DataRegistry()
         self._collectors = CollectorRegistry(self)
+        # deferred, as importing omegaconf is slow and not needed by subtasks' configuration
+        from ..config.loader import (  # pylint: disable=import-outside-toplevel
+            ConfigLoader,
+        )
+
         self._config_loader = ConfigLoader()
         self._config = self._config_loader.from_dict(Case.Config, config_raw)
         self._args = args
