@@ -1,0 +1,6 @@
+[mappings]
+GREETING = "hello"
+
+[actions.echo]
+type = "echo"
+message = "$GREETING from $EMTORCH_CASE_ID ($EMTORCH_DATA_FILENAME)"
