@@ -110,7 +110,7 @@ exclude = [
 [tool.pytest.ini_options]
 pythonpath = "."
 testpaths = "tests"
-addopts = "--cov=emtorch --cov-report=xml --cov-report=term-missing"
+addopts = "--import-mode=importlib --cov=emtorch --cov-report=xml --cov-report=term-missing"
 
 [tool.coverage.run]
 branch = true

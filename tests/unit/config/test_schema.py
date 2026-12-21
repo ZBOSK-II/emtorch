@@ -20,7 +20,7 @@ from emtorch.config.schema import REF_TEMPLATE, build_schema
 from emtorch.config.ssh import ConnectionConfig
 from emtorch.subtasks import BasicSubTask, SubTaskContext, SubTasksLibrary
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).parents[3]
 
 
 @pytest.fixture(name="schema", scope="module")

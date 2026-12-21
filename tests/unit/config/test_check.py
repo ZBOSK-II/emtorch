@@ -18,7 +18,7 @@ from emtorch.config.check import validate_config
 from emtorch.config.loader import ConfigLoader
 from emtorch.subtasks import SubTasksLibrary
 
-ROOT = Path(__file__).parent.parent
+ROOT = Path(__file__).parents[3]
 
 
 def _validate(config: dict[str, Any]) -> list[str]:
