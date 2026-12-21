@@ -85,6 +85,12 @@ Subtask output is stored in the log only.
   [    INFO](        emtorch.subtasks)<            setups.setup>: STDOUT - b'SETUP b.bin hello'
   [    INFO](        emtorch.subtasks)<         actions.process>: STDOUT - b'count=13 size=2'
 
+With `--verbose`, subtask output is shown on the console as well.
+
+  $ emtorch run --config "$TESTDIR/experiment.toml" --output-prefix verbose --verbose a.bin 2>&1 | grep STDOUT | strip_ts
+  [    INFO](        emtorch.subtasks)<            setups.setup>: STDOUT - b'SETUP a.bin hello'
+  [    INFO](        emtorch.subtasks)<         actions.process>: STDOUT - b'count=7 size=1'
+
 Mapping and configuration override - exit code is the number of failed subtasks.
 
   $ emtorch run --config "$TESTDIR/experiment.toml" --output-prefix override --map GREETING=hi --override 'actions.process.cmd=exit 3' a.bin > /dev/null 2>&1
