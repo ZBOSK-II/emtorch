@@ -29,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
  - consistent "subtask" terminology in CLI output, help and subtask descriptions
  - `interval` of `ping-alive` and `ping-stable` accepts fractions of a second
 
+### Fixed
+ - CoAP response codes logged incorrectly (e.g. `2.04` shown as `2.00`), and request codes
+   (class `0`) described as unknown
+
 ### Dependencies updated
  - pylint bump from 4.1.3 to 4.2.0 [\#104](https://github.com/ZBOSK-II/emtorch/pull/104) [\#105](https://github.com/ZBOSK-II/emtorch/pull/105) [\#107](https://github.com/ZBOSK-II/emtorch/pull/107) ([dependabot](https://github.com/dependabot))
  - pytest bump from 9.1.1 to 9.2.0 [\#103](https://github.com/ZBOSK-II/emtorch/pull/103) ([dependabot](https://github.com/dependabot))

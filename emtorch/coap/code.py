@@ -9,7 +9,7 @@ CoAP - protocol codes etc.
 
 def decode_code(octet: int) -> tuple[int, int]:
     clazz = (octet & 0b11100000) >> 5
-    code = octet & 0xB00011111
+    code = octet & 0b00011111
     return clazz, code
 
 
@@ -18,7 +18,7 @@ def code_short_string(code: tuple[int, int]) -> str:
 
 
 __MESSAGES: dict[int, tuple[str, dict[int, str]]] = {
-    1: (
+    0: (
         "REQUEST",
         {
             0: "EMPTY",
