@@ -1,0 +1,19 @@
+[checks.always]
+type = "shell"
+cmd = "true"
+when = "always"
+
+[checks.never]
+type = "shell"
+cmd = "true"
+when = "never"
+
+[checks.once]
+type = "shell"
+cmd = "true"
+when = "once"
+
+[checks.per-data]
+type = "shell"
+cmd = "true"
+when = "per-data"
