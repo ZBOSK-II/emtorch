@@ -117,6 +117,9 @@ branch = true
 source = ["emtorch"]
 patch = ["subprocess"]
 
+[tool.coverage.report]
+exclude_also = ["@abstractmethod"]
+
 [tool.coverage.xml]
 output = "coverage.xml"
 
