@@ -87,7 +87,7 @@ pytest = "9.2.0"
 prysk = "0.20.0"
 pytest-prysk = "0.4.0"
 jsonschema = "4.26.0"
-types-jsonschema = "4.26.0.20261006"
+types-jsonschema = "4.26.0.20261224"
 pytest-cov = "7.1.0"
 pytest-xdist = "3.9.0"
 
